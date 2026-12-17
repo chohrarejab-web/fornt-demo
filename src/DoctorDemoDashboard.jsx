@@ -35,7 +35,7 @@ import DoctorBrandLogo from './components/DoctorBrandLogo';
 import DemoTabsNav from './components/DemoTabsNav';
 import DayNightToggle from './components/DayNightToggle';
 
-const PROD_AUTH_URL = 'https://frontend.chohrarejab.workers.dev/doctor/auth';
+const PROD_AUTH_URL = 'https://maw3iditn.com/doctor/auth';
 
 const TAB_GUIDE = {
   agenda: {
