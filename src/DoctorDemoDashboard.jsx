@@ -29,7 +29,9 @@ import {
   Star,
   Check,
   Phone,
-  X
+  X,
+  Sun,
+  Moon
 } from 'lucide-react';
 import DoctorBrandLogo from './components/DoctorBrandLogo';
 import DemoTabsNav from './components/DemoTabsNav';
@@ -258,28 +260,29 @@ export default function DoctorDemoDashboard() {
       className="min-h-screen w-full bg-[#edf7f9] dark:bg-[#060e1d] text-slate-800 dark:text-slate-100 flex flex-col transition-colors duration-300"
     >
       {/* TOP STATIC DEMO CONTROL STRIP */}
-      <div className="bg-gradient-to-r from-[#03192b] via-[#062c43] to-[#005f73] text-white border-b border-teal-500/30 px-3 sm:px-6 py-2">
+      <div className="bg-gradient-to-r from-[#03192b] via-[#062c43] to-[#005f73] text-white border-b border-teal-500/30 px-2.5 sm:px-6 py-2">
         <div className="max-w-[1780px] mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <a
               href={PROD_AUTH_URL}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/12 hover:bg-white/22 text-white text-xs font-black border border-white/20 transition-all"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl bg-white/12 hover:bg-white/22 text-white text-xs font-black border border-white/20 transition-all shrink-0"
             >
               {isAr ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
               <span>{isAr ? 'رجوع' : 'Retour'}</span>
             </a>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-black">
-              <Sparkles className="w-3 h-3" />
-              <span>{isAr ? 'معاينة ثابتة للوحة التحكم • بيانات تجريبية' : 'Mode Aperçu Statique • Identique au vrai Tableau de Bord (données fictives)'}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-black min-w-0 truncate">
+              <Sparkles className="w-3 h-3 shrink-0" />
+              <span className="sm:hidden truncate">{isAr ? 'معاينة ثابتة' : 'Aperçu Statique'}</span>
+              <span className="hidden sm:inline">{isAr ? 'معاينة ثابتة للوحة التحكم • بيانات تجريبية' : 'Mode Aperçu Statique • Identique au vrai Tableau de Bord (données fictives)'}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto flex-wrap">
             <div className="inline-flex p-0.5 rounded-xl bg-black/30 border border-white/15">
               <button
                 type="button"
                 onClick={() => setRoleView('doctor')}
-                className={`px-3 py-1 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
                   roleView === 'doctor' ? 'bg-[#00A896] text-white shadow-sm' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -289,7 +292,7 @@ export default function DoctorDemoDashboard() {
               <button
                 type="button"
                 onClick={() => setRoleView('secretary')}
-                className={`px-3 py-1 rounded-lg text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
                   roleView === 'secretary' ? 'bg-indigo-500 text-white shadow-sm' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -300,7 +303,7 @@ export default function DoctorDemoDashboard() {
 
             <a
               href={PROD_AUTH_URL}
-              className="px-3.5 py-1.5 rounded-xl bg-white text-[#032b43] hover:bg-teal-50 text-xs font-black shadow-sm flex items-center gap-1.5"
+              className="px-3 sm:px-3.5 py-1.5 rounded-xl bg-white text-[#032b43] hover:bg-teal-50 text-[11px] sm:text-xs font-black shadow-sm flex items-center gap-1.5 whitespace-nowrap"
             >
               <span>{isAr ? 'تفعيل عيادتي' : 'Activer mon Cabinet'}</span>
               {isAr ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
@@ -310,13 +313,21 @@ export default function DoctorDemoDashboard() {
       </div>
 
       {/* 1:1 CLONE OF REAL DOCTOR HEADER */}
-      <header className="w-full max-w-full bg-[#071a2b] dark:bg-[#03111e] text-white border-b border-teal-900/40 px-2 sm:px-3 lg:px-4 py-2 sm:py-2.5 sticky top-0 z-50 shadow-md select-none">
-        <div className="w-full max-w-[1780px] mx-auto flex flex-wrap min-[1440px]:flex-nowrap items-center justify-between gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1 min-[1440px]:flex-initial order-1">
-            <DoctorBrandLogo lang={lang} size="sm" theme="dark" showProBadge={true} />
-            <div className="h-5 sm:h-6 w-px bg-slate-700/80 hidden sm:block" />
+      <header className="w-full max-w-full bg-[#071a2b] dark:bg-[#03111e] text-white border-b border-teal-900/40 px-2.5 sm:px-3 lg:px-4 py-2 sm:py-2.5 sticky top-0 z-50 shadow-md select-none">
+        <div className="w-full max-w-[1780px] mx-auto flex flex-wrap min-[1440px]:flex-nowrap items-center justify-start gap-x-2 gap-y-2 sm:gap-2.5">
 
-            <div className="flex items-center gap-2 p-1 rounded-2xl">
+          {/* 1A. BRAND LOGO (Row 1 Left) */}
+          <div className="flex items-center gap-2 shrink-0 order-1">
+            <DoctorBrandLogo lang={lang} size="sm" theme="dark" showProBadge={true} />
+            <div className="h-5 sm:h-6 w-px bg-slate-700/80 hidden md:block" />
+          </div>
+
+          {/* Mobile Browser Line Break between Row 1 (Logo + Utility Icons) & Row 2 (Profile + CTA) */}
+          <div className="w-full border-t border-white/10 md:hidden order-3" aria-hidden="true" />
+
+          {/* 1B. DOCTOR PROFILE (Row 2 Left on phone browser, Row 1 on md+) */}
+          <div className="flex items-center min-w-0 flex-1 min-[1440px]:flex-initial order-4 md:order-2">
+            <div className="flex items-center gap-2 p-1 md:-my-1 rounded-2xl min-w-0 max-w-full overflow-hidden">
               <div className="relative shrink-0">
                 <img
                   src="/images/doctor_selim.avif"
@@ -327,19 +338,19 @@ export default function DoctorDemoDashboard() {
                   <span className="w-1 h-1 bg-white rounded-full" />
                 </span>
               </div>
-              <div className="flex flex-col min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs sm:text-sm font-black text-white whitespace-nowrap truncate">
+              <div className="flex flex-col min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="text-xs sm:text-sm font-black text-white whitespace-nowrap truncate max-w-full md:max-w-[150px] 2xl:max-w-[180px]">
                     Dr. Selim Ben Ali
                   </span>
                   {isSecretary && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[10px] font-black whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[9px] sm:text-[10px] font-black whitespace-nowrap shrink-0">
                       <span>👩‍💼</span>
                       <span>{isAr ? 'السكرتارية' : 'Secrétariat'}</span>
                     </span>
                   )}
                 </div>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-teal-950/70 border border-teal-700/60 text-teal-300 text-[10px] font-bold">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-teal-950/70 border border-teal-700/60 text-teal-300 text-[9px] sm:text-[10px] font-bold max-w-full md:max-w-[180px] 2xl:max-w-[210px] w-fit">
                   <span className="w-1 h-1 rounded-full bg-teal-400 shrink-0" />
                   <span className="truncate">
                     {isSecretary ? 'Salma Gharbi · Cardiologie & Maladies Vasculaires' : 'Cardiologie & Maladies Vasculaires'}
@@ -349,40 +360,64 @@ export default function DoctorDemoDashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 order-2 min-[1440px]:order-3">
-            <div className="relative p-2 rounded-xl bg-slate-800/60 text-slate-300">
+          {/* 2. UTILITY CONTROLS: Notifs, Theme, Lang */}
+          <div className="flex items-center gap-1.5 shrink-0 ms-auto min-[1440px]:ms-0 order-2 md:order-3 min-[1440px]:order-4">
+            <div className="relative w-8 h-8 sm:w-auto sm:h-auto p-1.5 sm:p-2 rounded-xl bg-white/10 sm:bg-slate-800/60 border border-white/15 sm:border-transparent flex items-center justify-center text-slate-300">
               <Bell className="w-4 h-4" />
               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center">2</span>
             </div>
-            <div className="scale-[0.82] sm:scale-90 origin-center shrink-0">
-              <DayNightToggle isDark={isDark} onToggle={() => setIsDark((d) => !d)} />
+
+            <button
+              type="button"
+              onClick={() => setIsDark((d) => !d)}
+              className="sm:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+              title={isDark ? 'Passer en Mode Jour' : 'Passer en Mode Nuit'}
+              aria-label={isDark ? 'Passer en Mode Jour' : 'Passer en Mode Nuit'}
+            >
+              {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-sky-200" />}
+            </button>
+            <div className="hidden sm:flex items-center justify-center w-[70px] h-[30px] shrink-0">
+              <div className="scale-[0.85] origin-center">
+                <DayNightToggle isDark={isDark} onToggle={() => setIsDark((d) => !d)} />
+              </div>
             </div>
+
             <button
               type="button"
               onClick={() => setLang((l) => (l === 'fr' ? 'ar' : 'fr'))}
-              className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-black cursor-pointer"
+              className="h-8 sm:h-auto px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-black cursor-pointer shrink-0"
             >
               {isAr ? 'FR' : 'AR'}
             </button>
-            <a
-              href={PROD_AUTH_URL}
-              className="bg-[#00A896] hover:bg-[#008F80] text-white font-black text-xs px-3 py-1.5 rounded-xl transition-all shadow-xs whitespace-nowrap"
-            >
-              {isAr ? 'دخول / تسجيل' : 'Connexion / Inscription'}
-            </a>
           </div>
 
-          <div className="w-full min-[1440px]:w-auto flex items-center justify-between sm:justify-center gap-2 bg-[#0c2238] dark:bg-[#071727] px-3 py-1.5 rounded-2xl border border-teal-900/50 shadow-inner order-3 min-[1440px]:order-2 shrink-0">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-300 truncate">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span>{activePatient ? `En consultation : ${activePatient.name}` : 'Cabinet: Salle Libre'}</span>
+          {/* 2B. AUTH CTA */}
+          <a
+            href={PROD_AUTH_URL}
+            className="bg-[#00A896] hover:bg-[#008F80] text-white font-black text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 rounded-xl transition-all shadow-xs whitespace-nowrap shrink-0 order-5 md:order-4 min-[1440px]:order-5"
+          >
+            {isAr ? 'دخول / تسجيل' : 'Connexion / Inscription'}
+          </a>
+
+          {/* 3. CENTER: LIVE CABINET STATUS BAR & CALL NEXT */}
+          <div className="w-full min-[1440px]:w-auto flex items-center justify-between sm:justify-center gap-2 sm:gap-2.5 bg-[#0c2238] dark:bg-[#071727] px-2.5 sm:px-3 py-1.5 rounded-2xl border border-teal-900/50 shadow-inner order-6 min-[1440px]:order-3 min-[1440px]:mx-auto shrink-0">
+            <div className="flex items-center flex-wrap gap-x-1.5 sm:gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bold text-slate-300 min-w-0 flex-1 min-[1440px]:flex-initial">
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="sm:hidden truncate max-w-[140px]">
+                  {activePatient ? `En consult. : ${activePatient.name}` : 'Salle Libre'}
+                </span>
+                <span className="hidden sm:inline">
+                  {activePatient ? `En consultation : ${activePatient.name}` : 'Cabinet: Salle Libre'}
+                </span>
+              </span>
               <span className="text-slate-500">·</span>
-              <span>En Attente : <strong className="text-rose-400 font-mono font-black">{waitingList.length}</strong></span>
+              <span className="shrink-0">En Attente : <strong className="text-rose-400 font-mono font-black">{waitingList.length}</strong></span>
               <span className="text-slate-500">·</span>
               <button
                 type="button"
                 onClick={() => setActiveTab('retard')}
-                className={`px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer ${
+                className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black cursor-pointer ${
                   demoDelay > 0
                     ? 'bg-amber-500/25 text-amber-300 border border-amber-500/50'
                     : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
@@ -394,9 +429,9 @@ export default function DoctorDemoDashboard() {
             <button
               type="button"
               onClick={handleCallNext}
-              className="bg-[#00A896] hover:bg-[#008F80] active:scale-95 text-white font-black text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all cursor-pointer shadow-sm shrink-0"
+              className="bg-[#00A896] hover:bg-[#008F80] active:scale-95 text-white font-black text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl flex items-center gap-1 transition-all cursor-pointer shadow-sm ms-1 shrink-0 whitespace-nowrap"
             >
-              <Volume2 className="w-3.5 h-3.5" />
+              <Volume2 className="w-3.5 h-3.5 shrink-0" />
               <span>📢 {isAr ? 'التالي' : 'Suivant'}</span>
             </button>
           </div>
